@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Luna invite page</title>
+<meta name="claude:search" content="Preview of the page that opens when someone taps a link shared from the Luna app. Switch between a friend invitation, a challenge, a video and an expired link, and between phones, languages and times of day. A clickable design proposal with a phone mock-up.">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#123d2a;color:#fff;font:16px/1.5 Poppins,system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:28px 20px 40px;display:flex;flex-wrap:wrap;gap:36px clamp(28px,5vw,72px);align-items:center;justify-content:center;min-height:100vh}
+#dev{flex:none;position:relative;border-radius:44px;overflow:hidden;box-shadow:0 0 0 9px #05100c,0 24px 50px #0007;background:#05100c}
+iframe{border:0;display:block;transform-origin:0 0;position:absolute;left:0;top:0}
+section{flex:1 1 300px;max-width:460px}h1{font-size:clamp(32px,4vw,42px);line-height:1.08;margin:0 0 10px;font-weight:600}
+p{margin:0 0 20px}fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;padding:0;margin-bottom:8px}
+div.r{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 15px Poppins,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid #ffffff70;background:#0000;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:#06281b;border-color:#fff}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+small{font-size:14px;display:block}
+</style></head><body><main><div id="dev"><iframe id="f" title="The page behind a shared link"></iframe></div>
+<section><h1>What opens when you tap a shared link</h1><p>Luna greets you in the same sky as in the app, at the time on your phone.</p><div id="c"></div>
+<small>Challenge and video titles are examples. The buttons do not open the app here. The official store badges go in before release.</small></section></main>
+<script>{
+const O={s:['Link',{friend:'Friend',challenge:'Challenge',video:'Video',expired:'Expired link'}],d:['Opened on',{ios:'iPhone',android:'Android',desktop:'Computer'}],t:['Time of day',{450:'Morning',780:'Day',1095:'Evening',1290:'Night'}],lang:['Phone language',{de:'German',en:'English'}]};
+const q={s:'friend',d:'ios',t:'1290',lang:'de'},$=i=>document.getElementById(i);
+$('c').innerHTML=Object.entries(O).map(([k,[n,v]])=>`<fieldset><legend>${n}</legend><div class="r">${Object.entries(v).map(([a,b])=>`<button data-k="${k}" data-v="${a}">${b}</button>`).join('')}</div></fieldset>`).join('');
+const size=()=>{const pc=q.d=='desktop',w=pc?1280:390,h=pc?800:q.d=='ios'?760:740,z=Math.min((Math.min(innerWidth,1240)-58)/w,pc?(innerWidth>900?.5:1):Math.max(.72,Math.min(1,(innerHeight-80)/h)));
+$('dev').style.cssText=`width:${w*z}px;height:${h*z}px;border-radius:${pc?14:40}px`;$('f').style.cssText=`width:${w}px;height:${h}px;transform:scale(${z})`};
+const show=()=>{const u='page.html#'+new URLSearchParams(q);$('f').src=u;size();
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',q[b.dataset.k]==b.dataset.v))};
+$('c').onclick=e=>{const b=e.target.closest('button');if(b){q[b.dataset.k]=b.dataset.v;show()}};addEventListener('resize',size);show()}
+</script></body></html>
